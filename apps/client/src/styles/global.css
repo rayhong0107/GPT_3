@@ -1,0 +1,24 @@
+:root { color-scheme: dark; font-family: Inter, 'Noto Sans TC', sans-serif; }
+body { margin: 0; background: radial-gradient(circle at 20% 20%, #3f1f66, #0a0f2c 50%, #06070f); color: #eff3ff; }
+.screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.game-screen { min-height: 100vh; display: grid; grid-template-columns: 1fr 320px; grid-template-rows: 1fr auto; gap: 12px; padding: 12px; }
+.glass { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; }
+.panel { width: min(760px, 100%); padding: 24px; display: grid; gap: 12px; }
+.row { display: flex; gap: 8px; }
+input, button { border-radius: 10px; border: 1px solid #7091ff88; padding: 10px 12px; background: #131b41; color: #fff; }
+button { cursor: pointer; transition: transform .2s, box-shadow .2s; }
+button:hover { transform: translateY(-2px); box-shadow: 0 0 20px #6f8cff66; }
+button.active { outline: 2px solid #82f0ff; }
+.seats { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+.seat-card { padding: 10px; background: #182555; border-radius: 12px; }
+.table { padding: 16px; display: grid; place-items: center; }
+.sidebar { padding: 12px; overflow: auto; }
+.my-hand { grid-column: 1 / span 2; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tile { width: 52px; height: 78px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dce4ff); color: #1c2451; font-weight: 700; }
+.tile.selected { transform: translateY(-10px); }
+.tile.suggested { box-shadow: 0 0 18px #ff7de9; }
+.log { max-height: 180px; overflow: auto; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .game-screen { display: block; }
+  .game-screen::before { content: '建議使用橫向或桌面'; display: block; margin-bottom: 8px; color: #ffd6f8; }
+}
